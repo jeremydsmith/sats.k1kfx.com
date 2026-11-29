@@ -28,7 +28,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25 # two 6-minute download attempts and the 5-minute wait fit inside this
     steps:
       - uses: actions/checkout@v4
 
@@ -43,8 +43,14 @@ jobs:
           npm test
 
       - name: Download fresh data and check it (any failure stops here; nothing is published)
+        # One retry after 5 minutes (AMSAT asks for no more than one poll per 5 minutes), so a brief upstream hiccup
+        # does not fail the run. A second failure stops here as before.
         run: |
-          node scripts/refresh-data.ts --strict --deadline-min 6
+          node scripts/refresh-data.ts --strict --deadline-min 6 || {
+            echo "::warning::The data download failed; waiting 5 minutes and trying once more."
+            sleep 300
+            node scripts/refresh-data.ts --strict --deadline-min 6
+          }
           node scripts/validate-data.ts
 
       - name: Build the planner

@@ -25,7 +25,8 @@ One workflow, `.github/workflows/publish.yml`, does everything. It runs on every
 from its "Run workflow" button in the Actions tab:
 
 1. `npm ci` and `npm test`
-2. `scripts/refresh-data.ts --strict` and `scripts/validate-data.ts` (fresh Keplers and AMSAT reports)
+2. `scripts/refresh-data.ts --strict` and `scripts/validate-data.ts` (fresh Keplers and AMSAT reports; if the download
+   fails it waits 5 minutes and tries once more)
 3. `npm run build`, then `hub/` + `dist/` → the published site
 
 If any step fails, nothing is published and the site already live stays as it is. The data is never committed; it is
