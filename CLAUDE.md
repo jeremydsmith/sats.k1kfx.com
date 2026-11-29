@@ -125,6 +125,28 @@ Keep the project slim: remove code, scripts and dependencies that nothing uses, 
 * No coordinates, callsigns, alarms or network access in the export. The link carries start and end in UTC; the description
   shows times in the saved planning zone, named once. The entry is a one-time copy: Google keeps no link back to the planner.
 
+## Owner and setup notes
+* The owner (K1KFX) is a ham radio operator, not a programmer: explain things in plain language.
+* This PC has Node but no `gh` CLI and no Python. Git pushes over HTTPS with Git Credential Manager. Check publish runs and
+  files with the public GitHub API (no token needed), and confirm a publish via `https://sats.k1kfx.com/planner/version.json`.
+* A failed publish makes GitHub email the owner "Run failed"; an occasional one is usually an AMSAT hiccup.
+* Hub look: the shared K1KFX kit (white/black, red-orange accent, Archivo Black + Instrument Serif italic + Inter; no
+  earth tones). Kids' faces in any photo must be blurred.
+* Saved-event cards have no explanatory line under "Add to Google Calendar" (removed at the owner's request).
+
+## Known small items (not urgent)
+* GitHub warns that `actions/checkout@v4` and `actions/setup-node@v4` target the deprecated Node 20. They still run.
+  Bumping them is a workflow change, so ask first.
+* AMSAT's IO-86 element set is months old; the 30-day age limit already skips it, and it is activation-required anyway.
+* Calendar entries made before 21 Nov 2026 link to `k1kfx.com/satellites/`, which now returns "page not found". Newer
+  entries link to `sats.k1kfx.com/planner/`.
+
+## History (context only)
+Built 12–13 Nov 2026. First published into a `satellites/` folder of the k1kfx.com repo by a pinned-commit workflow,
+replaced on 13 Nov by a local `publish.bat`. On 21 Nov the repo was renamed `sats.k1kfx.com` and made to publish itself
+(hub + planner); the old `k1kfx.com/satellites/` folder was deleted on 25 Nov, when the SatNOGS backup was also added.
+On 29 Nov the calendar hint line was removed, the download retry added, and direct pushing agreed.
+
 ## Privacy
 Treat the owner's identity and location as private. Do not put personal details
 in requests to external services; the refresh script uses a generic User-Agent
