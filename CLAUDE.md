@@ -93,8 +93,11 @@ Keep the project slim: remove code, scripts and dependencies that nothing uses, 
   step. This repository publishes itself to https://sats.k1kfx.com (hub at `/`, planner at `/planner/`) with one workflow,
   `.github/workflows/publish.yml`: on push to `main`, four times a day and on demand it tests, downloads fresh data, builds and
   deploys (see README, "Publishing"). Pushing to `main` publishes. Do not add machinery to this without the owner asking for it.
-* **Do not push, publish, run or change workflows, delete branches, or change DNS/domain settings without the owner's
-  explicit approval** for that specific action.
+* **Push finished work yourself (owner's decision, 29 Nov 2026).** When a change the owner asked for is done and the
+  verification commands pass, commit it, `git push origin main`, then confirm the publish run succeeded and the live site
+  serves it, and say so. Do not hand the owner GitHub Desktop steps.
+* **Still ask first** before changing the workflow, force-pushing, deleting branches, or changing repository, Pages or
+  DNS/domain settings, and before pushing anything the owner did not ask for.
 * The owner's other site repositories (`k1kfx.com`, `pota.k1kfx.com`, the fox-hunting app) are separate; this app never
   reads, writes or overwrites them. `hub/` loads the shared look from `https://k1kfx.com/kit/`. Keep the base path
   configurable (`VITE_BASE_PATH` / `--base`, default relative).
