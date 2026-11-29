@@ -93,11 +93,7 @@ function SavedCard({ ev, data, nowMs, onDelete }: { ev: SavedEvent; data: Loaded
           <button type="button" className="danger" onClick={onDelete}>Delete</button>
         </div>
       </header>
-      {'url' in calendar ? (
-        <p className="hint small">Add to Google Calendar opens Google Calendar with this event filled in; save it there. It is a one-time copy of the saved plan and will not update if predictions change.</p>
-      ) : (
-        <p className="notice warn" role="alert">{calendar.error}</p>
-      )}
+      {'error' in calendar && <p className="notice warn" role="alert">{calendar.error}</p>}
 
       <p className="summary">
         When saved: <strong>{ev.original.counted.length}</strong> passes from <strong>{ev.original.distinctSatellites}</strong> satellite{ev.original.distinctSatellites === 1 ? '' : 's'}

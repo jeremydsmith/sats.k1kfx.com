@@ -87,12 +87,6 @@ describe('the link', () => {
     show([ev]);
     expect(linkOf(screen.getByRole('article')).href).toBe(expected);
   });
-  it('says it opens Google Calendar to save there, and that it is a one-time copy that will not update', () => {
-    show([makeEvent('a', 120, 131)]);
-    const note = screen.getByRole('article').textContent!;
-    expect(note).toMatch(/opens Google Calendar with this event filled in; save it there/);
-    expect(note).toMatch(/one-time copy of the saved plan and will not update if predictions change/);
-  });
   it('makes no network request, and does not change the saved events or storage', () => {
     const fetchSpy = vi.fn(() => { throw new Error('network access is not allowed'); });
     vi.stubGlobal('fetch', fetchSpy);
